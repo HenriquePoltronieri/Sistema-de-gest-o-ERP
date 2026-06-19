@@ -1,0 +1,108 @@
+{% extends 'layout.html' %}
+{% block title %}Produtos — ERP Restaurante{% endblock %}
+{% set active = 'products' %}
+{% block page_title %}Produtos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="input-group w-auto" style="min-width:220px">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control" id="search-input" placeholder="Buscar produto..." oninput="filterTable()">
+  </div>
+  <button class="btn btn-primary" onclick="openProductModal()">
+    <i class="bi bi-plus-lg"></i> Novo Produto
+  </button>
+</div>
+
+<div class="card-panel p-0">
+  <div class="table-responsive">
+    <table class="table table-hover erp-table mb-0" id="products-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Estoque</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="products-body">
+        <tr><td colspan="6" class="text-center py-4"><div class="spinner-border spinner-border-sm"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal produto -->
+<div class="modal fade" id="product-modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal-title">Novo Produto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="product-id">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Nome *</label>
+            <input type="text" class="form-control" id="p-nome" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Preço *</label>
+            <div class="input-group">
+              <span class="input-group-text">R$</span>
+              <input type="number" class="form-control" id="p-preco" step="0.01" min="0" required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Estoque</label>
+            <input type="number" class="form-control" id="p-estoque" min="0" value="0">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Categoria</label>
+            <input type="text" class="form-control" id="p-categoria" placeholder="Ex: Bebidas, Lanches...">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descrição</label>
+            <textarea class="form-control" id="p-descricao" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveProduct()">
+          <span id="save-btn-text">Salvar</span>
+          <span id="save-spinner" class="spinner-border spinner-border-sm d-none"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmar exclusão -->
+<div class="modal fade" id="delete-modal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-trash3 text-danger" style="font-size:2rem"></i>
+        <p class="mt-2 mb-0">Excluir este produto?</p>
+        <small class="text-muted" id="delete-name"></small>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pt-0">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDeleteProduct()">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  checkAuth();
+  loadUserName();
+  loadProducts();
+</script>
+{% endblock %}

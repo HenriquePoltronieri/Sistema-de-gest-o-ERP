@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+{% block title %}Clientes — ERP Restaurante{% endblock %}
+{% set active = 'customers' %}
+{% block page_title %}Clientes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="input-group w-auto" style="min-width:220px">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control" id="search-input" placeholder="Buscar cliente..." oninput="filterTable()">
+  </div>
+  <button class="btn btn-primary" onclick="openCustomerModal()">
+    <i class="bi bi-plus-lg"></i> Novo Cliente
+  </button>
+</div>
+
+<div class="card-panel p-0">
+  <div class="table-responsive">
+    <table class="table table-hover erp-table mb-0" id="customers-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="customers-body">
+        <tr><td colspan="5" class="text-center py-4"><div class="spinner-border spinner-border-sm"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal cliente -->
+<div class="modal fade" id="customer-modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal-title">Novo Cliente</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="customer-id">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Nome *</label>
+            <input type="text" class="form-control" id="c-nome" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-control" id="c-telefone" placeholder="(00) 00000-0000">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="c-email" placeholder="cliente@email.com">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveCustomer()">
+          <span id="save-btn-text">Salvar</span>
+          <span id="save-spinner" class="spinner-border spinner-border-sm d-none"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmar exclusão -->
+<div class="modal fade" id="delete-modal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-trash3 text-danger" style="font-size:2rem"></i>
+        <p class="mt-2 mb-0">Excluir este cliente?</p>
+        <small class="text-muted" id="delete-name"></small>
+      </div>
+      <div class="modal-footer justify-content-center border-0 pt-0">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDeleteCustomer()">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  checkAuth();
+  loadUserName();
+  loadCustomers();
+</script>
+{% endblock %}
